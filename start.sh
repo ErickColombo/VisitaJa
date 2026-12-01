@@ -11,8 +11,12 @@ if [[ ! -f "$BACKEND_DIR/.env" ]]; then
     exit 1
 fi
 
-if ! command -v python3 >/dev/null 2>&1; then
-    echo "python3 is required to serve the frontend."
+if command -v python >/dev/null 2>&1; then
+    PYTHON_CMD="python"
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON_CMD="python3"
+else
+    echo "Python3 or Python is required to serve the frontend."
     exit 1
 fi
 
@@ -40,7 +44,7 @@ BACKEND_PID=$!
 
 (
     cd "$FRONTEND_DIR"
-    exec python3 -m http.server 5500
+    exec "$PYTHON_CMD" -m http.server 5500
 ) &
 FRONTEND_PID=$!
 
